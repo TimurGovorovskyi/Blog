@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.title }}</title>
+</head>
+<body>
+    <article>
+        <h1>{{ post.title }}</h1>
+
+        <p>
+            {% if post.author %}
+                <strong>Автор:</strong> {{ post.author.name }} |
+            {% endif %}
+            <strong>Дата публікації:</strong>
+            {{ post.published_date|date:"d.m.Y H:i" }}
+        </p>
+
+        <div>{{ post.content|linebreaks }}</div>
+    </article>
+
+    <p><a href="{% url 'blog/post_list' %}">← До списку постів</a></p>
+</body>
+</html>
